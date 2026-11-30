@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PI_Count__c</fullName>
+    <description
+  >Count of Site Investigator records with the Principal role.</description>
+    <summaryFilterItems>
+        <field>Site_Investigator__c.Role__c</field>
+        <operation>equals</operation>
+        <value>Principal</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Site_Investigator__c.Site__c</summaryForeignKey>
+    <label>Principal Investigator Count</label>
+    <summaryOperation>count</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Participant_Requires_Activated_Site</fullName>
+    <active>true</active>
+    <description
+  >Prevents Participants from being associated with Sites that are not Activated.</description>
+    <errorConditionFormula
+  >AND(OR(ISNEW(), ISCHANGED(Site__c)), NOT(ISPICKVAL(Site__r.Status__c, &quot;Activated&quot;)))</errorConditionFormula>
+    <errorDisplayField>Site__c</errorDisplayField>
+    <errorMessage
+  >Participants can only be added at an Activated site</errorMessage>
+</ValidationRule>

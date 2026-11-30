@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Site__c</fullName>
+    <description
+  >Site associated with this Site Investigator junction record.</description>
+    <label>Site</label>
+    <referenceTo>Site__c</referenceTo>
+    <relationshipLabel>Site Investigators</relationshipLabel>
+    <relationshipName>Site_Investigators</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

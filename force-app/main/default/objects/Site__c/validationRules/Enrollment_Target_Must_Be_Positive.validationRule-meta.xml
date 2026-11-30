@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enrollment_Target_Must_Be_Positive</fullName>
+    <active>true</active>
+    <errorConditionFormula>Enrollment_Target__c &lt; 1</errorConditionFormula>
+    <errorDisplayField>Enrollment_Target__c</errorDisplayField>
+    <errorMessage>Check the dates and the target</errorMessage>
+</ValidationRule>

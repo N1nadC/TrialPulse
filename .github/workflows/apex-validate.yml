@@ -1,0 +1,75 @@
+name: Apex Validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apex-validation:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: trialpulse-ci
+
+    env:
+      SCRATCH_ALIAS: trialpulse-ci-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Install Salesforce CLI
+        run: npm install --global @salesforce/cli@2.154.4
+
+      - name: Authenticate Dev Hub
+        env:
+          SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL }}
+        run: |
+          test -n "$SFDX_AUTH_URL"
+          AUTH_FILE=$(mktemp)
+          trap 'rm -f "$AUTH_FILE"' EXIT
+          printf '%s' "$SFDX_AUTH_URL" > "$AUTH_FILE"
+          sf org login sfdx-url \
+            --sfdx-url-file "$AUTH_FILE" \
+            --alias CIHub
+
+      - name: Create scratch org
+        id: scratch
+        run: |
+          sf org create scratch \
+            --target-dev-hub CIHub \
+            --definition-file config/project-scratch-def.json \
+            --alias "$SCRATCH_ALIAS" \
+            --duration-days 1 \
+            --no-track-source \
+            --wait 30
+
+      - name: Deploy metadata and validate Apex
+        run: |
+          TEST_LEVEL=NoTestRun
+
+          if find force-app/main/default -name '*.cls' -print -quit | grep -q .; then
+            TEST_LEVEL=RunLocalTests
+          fi
+
+          sf project deploy start \
+            --source-dir force-app \
+            --target-org "$SCRATCH_ALIAS" \
+            --test-level "$TEST_LEVEL" \
+            --wait 30
+
+      - name: Delete CI scratch org
+        if: always() && steps.scratch.outcome == 'success'
+        run: |
+          sf org delete scratch \
+            --target-org "$SCRATCH_ALIAS" \
+            --no-prompt

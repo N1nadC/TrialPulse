@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Occurred_On__c</fullName>
+    <defaultValue>NOW()</defaultValue>
+    <description>Date and time the log entry occurred.</description>
+    <inlineHelpText>Defaults to the current date and time.</inlineHelpText>
+    <label>Occurred On</label>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

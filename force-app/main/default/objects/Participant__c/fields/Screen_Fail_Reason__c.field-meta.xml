@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Screen_Fail_Reason__c</fullName>
+    <description
+  >Reason recorded when a participant does not pass screening.</description>
+    <label>Screen-Fail Reason</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Inclusion criteria not met</fullName>
+                <default>false</default>
+                <label>Inclusion criteria not met</label>
+            </value>
+            <value>
+                <fullName>Exclusion criteria met</fullName>
+                <default>false</default>
+                <label>Exclusion criteria met</label>
+            </value>
+            <value>
+                <fullName>Abnormal lab result</fullName>
+                <default>false</default>
+                <label>Abnormal lab result</label>
+            </value>
+            <value>
+                <fullName>Withdrew consent</fullName>
+                <default>false</default>
+                <label>Withdrew consent</label>
+            </value>
+            <value>
+                <fullName>Unable to follow visit schedule</fullName>
+                <default>false</default>
+                <label>Unable to follow visit schedule</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

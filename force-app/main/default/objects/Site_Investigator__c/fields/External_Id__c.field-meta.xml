@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>External_Id__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description
+  >Unique identifier formed from the related Site Code and Investigator Code.</description>
+    <inlineHelpText
+  >Generated from Site Code and Investigator Code when junction records are loaded.</inlineHelpText>
+    <externalId>true</externalId>
+    <label>External ID</label>
+    <length>30</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

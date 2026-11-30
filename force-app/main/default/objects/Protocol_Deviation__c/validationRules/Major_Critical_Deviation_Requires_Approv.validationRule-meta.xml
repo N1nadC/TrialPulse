@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Major_Critical_Deviation_Requires_Approv</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Severity__c, &quot;Major&quot;),
+        ISPICKVAL(Severity__c, &quot;Critical&quot;)
+    ),
+    ISPICKVAL(Status__c, &quot;Closed&quot;),
+    NOT(ISPICKVAL(Approval_Status__c, &quot;Approved&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Approval_Status__c</errorDisplayField>
+    <errorMessage
+  >Major and Critical deviations require Study Manager approval before closure.</errorMessage>
+</ValidationRule>

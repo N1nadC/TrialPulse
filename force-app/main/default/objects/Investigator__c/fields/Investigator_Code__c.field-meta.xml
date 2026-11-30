@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Investigator_Code__c</fullName>
+    <description>Unique code used to identify the investigator.</description>
+    <inlineHelpText
+  >Enter the unique code for this investigator.</inlineHelpText>
+    <externalId>true</externalId>
+    <label>Investigator Code</label>
+    <length>10</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

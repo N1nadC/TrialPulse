@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enrollment_Pct__c</fullName>
+    <description
+  >Percentage of the site's enrollment target that has been enrolled.</description>
+    <formula
+  >IF(Enrollment_Target__c > 0, Enrolled_Count__c / Enrollment_Target__c, 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Enrollment %</label>
+    <precision>18</precision>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>
