@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enrollment_Requires_Valid_Consent</fullName>
+    <active>true</active>
+    <errorConditionFormula
+  >AND(OR(ISPICKVAL(Status__c, &quot;Enrolled&quot;), ISPICKVAL(Status__c, &quot;Withdrawn&quot;), ISPICKVAL(Status__c, &quot;Completed&quot;)), ISBLANK(Consent_Date__c))</errorConditionFormula>
+    <errorDisplayField>Consent_Date__c</errorDisplayField>
+    <errorMessage>Record the consent date</errorMessage>
+</ValidationRule>

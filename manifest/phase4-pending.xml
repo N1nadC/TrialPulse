@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Site__c.Enrolled_Count__c</members>
+        <members>Site__c.PI_Count__c</members>
+        <members>Site__c.Enrollment_Pct__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Site__c.Activated_Site_Requires_Activation_Date</members>
+        <name>ValidationRule</name>
+    </types>
+    <version>67.0</version>
+</Package>

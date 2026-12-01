@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source__c</fullName>
+    <description>Class and method that produced the log entry.</description>
+    <inlineHelpText
+  >Enter the class and method that produced this log entry.</inlineHelpText>
+    <label>Source</label>
+    <length>120</length>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+</CustomField>

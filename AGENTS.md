@@ -55,3 +55,35 @@ Follow the blueprint. Do not invent requirements, fields, API names, or business
 - Do not mark a task complete unless it has been verified.
 - Do not silently change the approved project architecture.
 - Explain important code so the developer can understand and defend it in interviews.
+
+## Naming Conventions
+
+### Apex
+
+- Selectors: XxxSelector
+- Services: XxxService
+- Handlers: XxxHandler
+- Controllers: XxxController
+- Test classes: XxxTest
+- Test methods: method_condition_expectedResult
+
+### Lightning Web Components
+
+- Use the tp prefix and camelCase.
+- Examples: tpSiteDashboard, tpParticipantForm.
+
+### Git Conventions
+
+- Commit prefixes: feat, fix, test, docs, ci, chore.
+- Future feature branches: feature/short-name.
+- Merge into main through pull requests after CI passes.
+- Use semantic release tags: v0.1.0, v0.2.0, etc.
+- Maintain CHANGELOG.md.
+
+## Salesforce Environment Restrictions
+
+- Target org: TrialPulseDev.
+- Protected org: MyDevOrg. Never modify it.
+- Never create scratch orgs or enable Dev Hub without explicit approval.
+- Never commit, push, switch branches, or deploy without explicit approval.
+- Preserve all existing uncommitted and untracked work.

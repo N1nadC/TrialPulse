@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Participant_ID__c</fullName>
+    <description
+  >Retained legacy identifier; the record Name is the anonymous SUBJ auto-number.</description>
+    <caseSensitive>false</caseSensitive>
+    <externalId>true</externalId>
+    <label>Participant ID</label>
+    <length>50</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

@@ -4,6 +4,46 @@
 
 TrialPulse is a Salesforce portfolio project focused on preventing invalid clinical trial enrollments and helping clinical operations teams identify sites that are falling behind. All project data is synthetic; no real patient or clinical data is used.
 
+## Current project status
+
+### Phase 4 - Data Model
+
+Provisionally closed. Deployment 0Af7100000HOBADCA5 succeeded with 99 components and zero errors.
+
+- Seven custom objects configured.
+- Two custom metadata types configured.
+- One platform event configured.
+- Enrollment percentage formula verified.
+- Site activation validation rule verified.
+
+Comprehensive functional testing remains pending.
+
+### Phase 5 - Security Design
+
+Platform security configuration completed.
+
+- Organization-wide defaults configured.
+- Three persona-based permission sets configured.
+- Restricted field permissions configured.
+- Platform event read access configured.
+- Local OWD metadata synchronized and verified.
+
+Apex security enforcement and persona-based testing remain planned for Phases 8 and 10.
+
+### Phase 6 - Repository and Tooling
+
+In progress.
+
+- Development tools and VS Code extensions verified.
+- ESLint and Jest execution verified.
+- Husky and lint-staged configuration verified.
+- Prettier formatting check passed.
+- All 102 Salesforce XML files passed syntax validation and normalized content comparison.
+- All seven local OWD values verified.
+- Development conventions documented in AGENTS.md.
+
+Setup automation, fresh-clone verification, and CI configuration remain pending.
+
 ## The problem
 
 Clinical operations managers can lose weeks before noticing that a trial site is falling behind on enrollment. Without safeguards, a trial can also be over-enrolled, or a participant can be added at a site that has not been activated.
@@ -88,3 +128,78 @@ All six Phase 0 checklist items in the project blueprint are complete:
 6. The blueprint ground rules are recorded in this README, including that all data is synthetic.
 
 **Deployment exit-gate note:** The Phase 0 deployment exit gate has not been demonstrated. `sf project deploy preview` completed with no conflicts, but reported no files to deploy. The `force-app/main/default` package directory contained no metadata, so an actual empty-project deployment could not be demonstrated. No placeholder metadata, Apex classes, or Lightning Web Components were added for this check.
+
+## Technology stack
+
+- Salesforce Platform
+- Salesforce DX and Salesforce CLI
+- Apex and SOQL (planned)
+- Lightning Web Components (planned)
+- Platform Events
+- Custom Metadata Types
+- Node.js and npm
+- Python for synthetic data generation
+- Git and GitHub
+- ESLint, Prettier, Jest, Husky, and lint-staged
+
+## Development prerequisites
+
+| Tool                | Verified local version |
+| ------------------- | ---------------------- |
+| Salesforce CLI      | 2.154.4                |
+| Node.js             | 22.18.0                |
+| npm                 | 10.9.3                 |
+| Git                 | 2.49.0                 |
+| Python              | 3.12.6                 |
+| Project API version | 67.0                   |
+
+VS Code with Salesforce, ESLint, and Prettier extensions is recommended.
+
+## Development quick-start
+
+Clone the repository and install dependencies:
+
+    git clone https://github.com/N1nadC/TrialPulse.git
+    cd TrialPulse
+    npm ci
+
+Run local quality checks:
+
+    npm run lint
+    npm run prettier:verify
+    npm run test:unit
+
+Authorize a Dev Hub using Salesforce CLI before running the setup script.
+
+Create and configure a fresh scratch org using PowerShell:
+
+    .\scripts\setup.ps1 -DevHub YOUR_DEV_HUB_ALIAS -DurationDays 7
+
+The setup script creates a unique scratch org, deploys TrialPulse metadata, and assigns TP_Site_Manager.
+
+Scratch org creation, metadata deployment, and permission set assignment have been successfully tested from the existing local repository.
+
+Synthetic data loading will be integrated in Phase 7.
+Fresh-clone instructions have not yet been validated.
+
+Jest currently permits execution without tests.
+
+## Repository structure
+
+| Directory  | Purpose                       |
+| ---------- | ----------------------------- |
+| force-app/ | Salesforce DX source metadata |
+| config/    | Scratch org configuration     |
+| docs/      | Technical documentation       |
+| manifest/  | Deployment manifests          |
+| scripts/   | Development and setup scripts |
+| .husky/    | Git hooks                     |
+
+## Technical documentation
+
+- [Project blueprint](docs/project-blueprint.pdf)
+- [Decision log](docs/decision-log.md)
+- [ERD](docs/erd.md)
+- [Field dictionary](docs/field-dictionary.md)
+- [Security design](docs/security-design.md)
+- [Development conventions](AGENTS.md)
