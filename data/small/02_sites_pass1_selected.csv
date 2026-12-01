@@ -1,0 +1,11 @@
+Site_Code__c,Name,Trial__r.Protocol_Number__c,Status__c,City__c,Country__c,Enrollment_Target__c
+T01-0001,Rivermead Research Institute - Auckland,TP-2025-NEPH-01,Selected,Auckland,New Zealand,30
+T01-0002,Zephyr Hill Trials Unit - Rome,TP-2025-NEPH-01,Selected,Rome,Italy,100
+T01-0003,Zephyr Hill Research Institute - Melbourne,TP-2025-NEPH-01,Selected,Melbourne,Australia,58
+T01-0004,Pinecrest Trials Unit - Austin,TP-2025-NEPH-01,Selected,Austin,United States,35
+T01-0005,Everbrook Health Research Hospital - Montreal,TP-2025-NEPH-01,Selected,Montreal,Canada,49
+T02-0006,Valemont Trials Unit - Barcelona,TP-2025-DIAB-02,Selected,Barcelona,Spain,46
+T02-0007,Pinecrest Research Institute - Zürich,TP-2025-DIAB-02,Selected,Zürich,Switzerland,38
+T02-0008,Ironvale Research Institute - Glasgow,TP-2025-DIAB-02,Selected,Glasgow,United Kingdom,64
+T02-0009,Glenmoor Medical Clinic - Toronto,TP-2025-DIAB-02,Selected,Toronto,Canada,67
+T02-0010,Pinecrest Clinical Research Center - Hyderabad,TP-2025-DIAB-02,Selected,Hyderabad,India,70

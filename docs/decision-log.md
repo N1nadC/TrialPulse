@@ -130,3 +130,55 @@ IF(Enrollment_Target__c > 0, Enrolled_Count__c / Enrollment_Target__c, 0)
 - Site activation validation rule is present.
 - Comprehensive functional testing remains outstanding.
 - Full repository-to-org metadata reconciliation remains pending.
+
+## 2026-12-01 - Phase 7 Synthetic Data and Loading
+
+### DEC-11 - Deterministic synthetic datasets
+
+- Decision: Use Python generation with a fixed seed and as-of date.
+- Rationale: Reproducible datasets and independently comparable
+  reference values.
+- The small dataset is committed. The generated volume dataset
+  remains local and is excluded from Git.
+
+### DEC-12 - Temporary enrollment initialization
+
+- Decision: Seed loaders initialize Counts_Toward_Enrollment__c
+  from participant status before Apex exists.
+- Rationale: Verify filtered enrollment roll-ups during Phase 7.
+- This is temporary loading behavior, not a replacement for
+  the Apex ownership decision in DEC-04.
+- Review loader behavior during Apex implementation.
+
+### DEC-13 - Safe and repeatable loading
+
+- Decision: Use ordered Bulk API external ID upserts.
+- Disable trial caps during initial loading and restore afterward.
+- Activate sites only after investigator relationships exist.
+- Verify matching small datasets without additional writes.
+- Reject partial or unexpected small datasets.
+- Require an empty, separately identified scratch org for volume.
+- Stop on failed jobs and retain logs for manual investigation.
+
+### DEC-14 - Permanent demo environment deferral
+
+- Decision: Defer Task 7.7.2 to Phase 13.
+- Status: Approved on 2026-12-01.
+- Rationale: Apex, LWC and application testing are not complete.
+- The permanent Dev Hub remains protected from project data loading.
+- Provision a separate permanent demo org during Phase 13.
+
+### Phase 7 verification evidence
+
+- Small dataset: 358 records.
+- Volume dataset: 56,251 records.
+- All 500 volume site roll-ups matched the reference dataset.
+- Eight volume business-rule checks passed.
+- All eleven trials remained within their enabled enrollment caps.
+- Small dataset repeatability preserved all 358 record identities.
+- Volume storage: 109 MB used, 391 MB remaining.
+- Automated setup and repeat execution passed from an isolated
+  clean Git checkout.
+
+These checks do not establish Apex cap enforcement, risk
+evaluation, concurrency safety or performance targets.

@@ -32,17 +32,47 @@ Apex security enforcement and persona-based testing remain planned for Phases 8 
 
 ### Phase 6 - Repository and Tooling
 
-In progress.
+Core repository and tooling configuration completed.
 
-- Development tools and VS Code extensions verified.
-- ESLint and Jest execution verified.
-- Husky and lint-staged configuration verified.
-- Prettier formatting check passed.
-- All 102 Salesforce XML files passed syntax validation and normalized content comparison.
-- All seven local OWD values verified.
+- Development tools and local quality checks verified.
+- Salesforce metadata and OWD configurations audited.
 - Development conventions documented in AGENTS.md.
+- Scratch org setup automation implemented.
+- Fresh-clone setup verified.
+- GitHub Actions lint and Jest workflow configured.
 
-Setup automation, fresh-clone verification, and CI configuration remain pending.
+Apex CI validation remains planned for Phase 11.
+
+### Phase 7 - Synthetic Data and Loading
+
+Data generation, loading and integrity verification completed.
+
+- Deterministic Python generator with small and volume profiles.
+- Small dataset: 358 synthetic records.
+- Volume dataset: 56,251 synthetic records.
+- Bulk API loading through eight ordered upsert stages.
+- Single-command scratch org setup and small dataset loading.
+- Idempotent small dataset verification without unnecessary writes.
+- Clean-checkout setup and repeatability verified.
+- Permanent demo deployment deferred to Phase 13.
+
+#### Verified data-loading results
+
+| Metric                                        | Observed result |
+| --------------------------------------------- | --------------: |
+| Small dataset records                         |             358 |
+| Volume dataset records                        |          56,251 |
+| Volume participant records                    |          50,000 |
+| Volume participants counted toward enrollment |          35,000 |
+| Volume site roll-ups verified                 |         500/500 |
+| Volume business-rule checks passed            |             8/8 |
+| Trial enrollment cap checks passed            |           11/11 |
+| Small dataset record identity differences     |               0 |
+| Volume data storage consumed                  |          109 MB |
+| Volume storage utilization                    |           21.8% |
+
+These results establish data-loading and integrity evidence,
+not Apex enforcement or application performance benchmarks.
 
 ## The problem
 
@@ -70,7 +100,7 @@ No success target has been measured yet. The targets below are project goals, no
 | **SM-04** | Batch duration               | Apex Jobs page, with 500 Activated sites                                                 | 5 minutes or less                                                                      | Assumption; record the actual measured figure.                                               |
 | **SM-05** | Test quality                 | Apex coverage report and Jest results                                                    | At least 90% overall Apex coverage, at least 85% per class, and all Jest tests passing | All three conditions must be met.                                                            |
 | **SM-06** | Governor headroom            | Limits snapshot for the heaviest operations                                              | Below 50% of each governor limit used                                                  |                                                                                              |
-| **SM-07** | CI health                    | GitHub Actions status on `main`                                                          | Green                                                                                  | CI is not yet configured.                                                                    |
+| **SM-07** | CI health                    | GitHub Actions status on `main`                                                          | Green                                                                                  | Lint and Jest workflow configured; full Apex CI validation pending.                          |
 | **SM-08** | Cap safety under concurrency | Manual race experiment, repeated runs                                                    | Final enrolled count never above the target                                            | Nice tier. Only claim this as tested after running and recording the experiment.             |
 
 ## Project scope
@@ -175,25 +205,40 @@ Create and configure a fresh scratch org using PowerShell:
 
     .\scripts\setup.ps1 -DevHub YOUR_DEV_HUB_ALIAS -DurationDays 7
 
-The setup script creates a unique scratch org, deploys TrialPulse metadata, and assigns TP_Site_Manager.
+The setup script creates a unique scratch org, deploys
+TrialPulse metadata, assigns TP_Site_Manager, loads the small
+synthetic dataset and verifies the seeded business data.
 
-Scratch org creation, metadata deployment, and permission set assignment have been successfully tested from the existing local repository.
+The complete setup has been tested from an isolated clean Git
+checkout containing the intended Phase 7 changes.
 
-Synthetic data loading will be integrated in Phase 7.
-Fresh-clone instructions have not yet been validated.
+Create an empty scratch org without loading data:
+
+    .\scripts\setup.ps1 -DevHub YOUR_DEV_HUB_ALIAS -DurationDays 7 -SkipSeed
+
+Verify or load the small dataset in an eligible scratch org:
+
+    .\scripts\seed-small.ps1 -TargetOrg SCRATCH_ORG_ALIAS -Execute
+
+An existing matching small dataset is verified without writes.
+Partial or mismatched datasets are rejected.
+
+See [Synthetic data documentation](data/README.md) for volume
+generation, loading instructions and safety restrictions.
 
 Jest currently permits execution without tests.
 
 ## Repository structure
 
-| Directory  | Purpose                       |
-| ---------- | ----------------------------- |
-| force-app/ | Salesforce DX source metadata |
-| config/    | Scratch org configuration     |
-| docs/      | Technical documentation       |
-| manifest/  | Deployment manifests          |
-| scripts/   | Development and setup scripts |
-| .husky/    | Git hooks                     |
+| Directory  | Purpose                                    |
+| ---------- | ------------------------------------------ |
+| force-app/ | Salesforce DX source metadata              |
+| config/    | Scratch org configuration                  |
+| docs/      | Technical documentation                    |
+| manifest/  | Deployment manifests                       |
+| scripts/   | Development and setup scripts              |
+| data/      | Synthetic data generator and small dataset |
+| .husky/    | Git hooks                                  |
 
 ## Technical documentation
 

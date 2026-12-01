@@ -1,0 +1,21 @@
+External_Id__c,Site__r.Site_Code__c,Participant__r.External_Id__c,Severity__c,Status__c,Category__c,Approval_Status__c,Date_Identified__c,Description__c
+DEV-N0VBR17WAC3X,T01-0002,PBGXF2SW2MHFR4,Minor,Closed,Data Quality,Not Required,2026-09-29,Case report form entry was completed 3 days after the visit; data entry reminder issued.
+DEV-CQA37D1W28MX,T01-0004,PTKGV38N3JYTX7,Minor,Open,Protocol Compliance,Not Required,2026-11-28,Visit procedure was performed out of the protocol-specified sequence; documented and reviewed.
+DEV-BE1ABPNVAGVW,T01-0005,,Major,Closed,Protocol Compliance,Approved,2026-05-09,Visit procedure was performed out of the protocol-specified sequence; documented and reviewed.
+DEV-8GPXZMQWKAV0,T01-0005,P33G8478ZWQTP4,Minor,Open,Protocol Compliance,Not Required,2026-10-06,Study visit occurred 4 days outside the allowed window; scheduling process reviewed.
+DEV-3MN0MQ6QBT4F,T01-0005,PXVZB9G3PTZ9N3,Minor,Under Review,Eligibility,Not Required,2026-11-06,Inclusion criterion checklist was incomplete at the screening visit; completed retrospectively.
+DEV-5FNRW69N0FG1,T01-0005,PQ2EP6DR3V81KC,Major,Open,Protocol Compliance,Pending,2026-11-10,Study visit occurred 11 days outside the allowed window; scheduling process reviewed.
+DEV-KGDY25JSR3VJ,T01-0005,PQ2EP6DR3V81KC,Major,Closed,Informed Consent,Approved,2026-11-11,Consent signature page was missing a witness date; corrected with a documented note to file.
+DEV-8V2C51FTYCJ7,T01-0005,PVJ7DEWRJ4QJE7,Minor,Under Review,Informed Consent,Not Required,2026-11-16,Updated consent form version was not re-signed before a study procedure; escalated to the site coordinator.
+DEV-KEKEZKT2Y9JD,T01-0005,PQSMC9MYY2AN9Q,Critical,Open,Informed Consent,Pending,2026-11-22,Updated consent form version was not re-signed before a study procedure; escalated to the site coordinator.
+DEV-862F0CGHMP6R,T01-0005,PQ2EP6DR3V81KC,Major,Open,Data Quality,Pending,2026-11-30,Case report form entry was completed 3 days after the visit; data entry reminder issued.
+DEV-BY2MGQFM8ZXS,T02-0006,PBQVPZQS2YCNNF,Minor,Closed,Protocol Compliance,Not Required,2026-11-11,Study visit occurred 5 days outside the allowed window; scheduling process reviewed.
+DEV-NFAFCF1CFSNG,T02-0006,PAG5ED5TWW8N41,Critical,Open,Protocol Compliance,Pending,2026-11-11,Visit procedure was performed out of the protocol-specified sequence; documented and reviewed.
+DEV-K6D80HZ85SNA,T02-0007,PDBD5EVH9T3F18,Major,Closed,Protocol Compliance,Approved,2026-04-21,Visit procedure was performed out of the protocol-specified sequence; documented and reviewed.
+DEV-QWDHDT1H3R7V,T02-0007,PV7RV127EB3C3G,Minor,Closed,Eligibility,Not Required,2026-05-20,Screening laboratory value was reviewed after randomization; eligibility reconfirmed by the investigator.
+DEV-PVR6335530V1,T02-0008,,Minor,Under Review,Data Quality,Not Required,2026-11-12,Source document and case report form values did not match; query raised and resolved.
+DEV-5W61GW71M5PZ,T02-0008,PZ5DGZCRZPG4J3,Minor,Open,Other,Not Required,2026-11-18,Temperature log for study supplies had a documentation gap; storage conditions were verified.
+DEV-SRP8M5TAX268,T02-0009,PGAKR3VZJMNK59,Critical,Under Review,Informed Consent,Pending,2026-10-10,Consent signature page was missing a witness date; corrected with a documented note to file.
+DEV-N5YZKC22FAS7,T02-0010,PXKQX4BZAJ6835,Minor,Closed,Eligibility,Not Required,2026-06-30,Inclusion criterion checklist was incomplete at the screening visit; completed retrospectively.
+DEV-4SYVHH8XY4X3,T02-0010,P5VCEJKPSXSM0D,Major,Open,Protocol Compliance,Pending,2026-08-12,Study visit occurred 14 days outside the allowed window; scheduling process reviewed.
+DEV-DQ6245G6PJZG,T02-0010,PM23X7XK488CAA,Major,Open,Informed Consent,Pending,2026-11-17,Updated consent form version was not re-signed before a study procedure; escalated to the site coordinator.

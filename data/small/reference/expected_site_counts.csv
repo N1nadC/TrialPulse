@@ -1,0 +1,11 @@
+Site_Code__c,Trial_Protocol_Number,Enrollment_Target__c,Expected_Screened_Count,Expected_Enrolled_Count,Expected_Enrolled_Value,Expected_Risk_Status
+T01-0001,TP-2025-NEPH-01,30,39,23,20.15,On Track
+T01-0002,TP-2025-NEPH-01,100,50,35,50.00,On Track
+T01-0003,TP-2025-NEPH-01,58,33,27,30.81,On Track
+T01-0004,TP-2025-NEPH-01,35,26,16,15.63,On Track
+T01-0005,TP-2025-NEPH-01,49,32,26,30.49,On Track
+T02-0006,TP-2025-DIAB-02,46,26,17,18.14,On Track
+T02-0007,TP-2025-DIAB-02,38,27,20,20.12,On Track
+T02-0008,TP-2025-DIAB-02,64,6,0,8.47,At Risk
+T02-0009,TP-2025-DIAB-02,67,35,22,27.31,On Track
+T02-0010,TP-2025-DIAB-02,70,26,24,26.89,On Track

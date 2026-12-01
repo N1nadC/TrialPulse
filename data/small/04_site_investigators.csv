@@ -1,0 +1,15 @@
+External_Id__c,Name,Site__r.Site_Code__c,Investigator__r.Investigator_Code__c,Role__c
+T01-0001_INV0005,T01-0001 - Dr. Leila Okafor,T01-0001,INV0005,Principal
+T01-0002_INV0011,T01-0002 - Dr. Beatriz Lombardi,T01-0002,INV0011,Principal
+T01-0003_INV0006,T01-0003 - Dr. Keiko Kaplan,T01-0003,INV0006,Principal
+T01-0004_INV0008,T01-0004 - Dr. Daria Kaplan,T01-0004,INV0008,Principal
+T01-0004_INV0005,T01-0004 - Dr. Leila Okafor,T01-0004,INV0005,Sub-Investigator
+T01-0005_INV0001,T01-0005 - Dr. Amara Farouk,T01-0005,INV0001,Principal
+T02-0006_INV0007,T02-0006 - Dr. Wen Farouk,T02-0006,INV0007,Principal
+T02-0006_INV0003,T02-0006 - Dr. Mei Quintero,T02-0006,INV0003,Sub-Investigator
+T02-0007_INV0009,T02-0007 - Dr. Uma Lindqvist,T02-0007,INV0009,Principal
+T02-0007_INV0002,T02-0007 - Dr. Nadia Tanaka,T02-0007,INV0002,Sub-Investigator
+T02-0008_INV0004,T02-0008 - Dr. Yara Xiong,T02-0008,INV0004,Principal
+T02-0009_INV0012,T02-0009 - Dr. Olga Marchetti,T02-0009,INV0012,Principal
+T02-0010_INV0010,T02-0010 - Dr. Rohan Raman,T02-0010,INV0010,Principal
+T02-0010_INV0001,T02-0010 - Dr. Amara Farouk,T02-0010,INV0001,Sub-Investigator
