@@ -1,10 +1,14 @@
+
 param(
     [Parameter(Mandatory = $true)]
     [string]$DevHub,
 
     [ValidateRange(1, 30)]
-    [int]$DurationDays = 7
+    [int]$DurationDays = 7,
+
+    [switch]$SkipSeed
 )
+
 
 $ErrorActionPreference = "Stop"
 
@@ -66,9 +70,26 @@ try {
         throw "Permission set assignment failed."
     }
 
-    Write-Host "Metadata setup completed."
-    Write-Host "Scratch org alias: $alias"
-    Write-Host "Synthetic data loading: Pending Phase 7."
+
+Write-Host "Metadata setup completed."
+Write-Host "Scratch org alias: $alias"
+
+if ($SkipSeed) {
+    Write-Host "Synthetic data loading: Skipped."
+}
+else {
+    Write-Host "`nLoading small synthetic dataset..."
+
+    & (Join-Path $PSScriptRoot "seed-small.ps1") `
+        -TargetOrg $alias `
+        -Execute
+
+    Write-Host "Synthetic data loading completed."
+}
+
+Write-Host "`nTRIALPULSE SETUP COMPLETED SUCCESSFULLY."
+Write-Host "Scratch org alias: $alias"
+
 }
 finally {
     Pop-Location

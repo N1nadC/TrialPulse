@@ -1,0 +1,3 @@
+Protocol_Number__c,Name,Status__c,Phase__c,Sponsor_Name__c,Target_Enrollment__c,Enrollment_Start_Date__c,Enrollment_End_Date__c,Enrollment_Window_days__c,Enforce_Enrollment_Cap__c
+TP-2025-DIAB-02,Study VRT-890 in Type 2 Diabetes (Phase I),Recruiting,Phase I,Brannoch Life Sciences,85,2025-11-05,2027-09-22,686,false
+TP-2025-NEPH-01,Study VRT-438 in Chronic Kidney Disease (Phase I),Recruiting,Phase I,Corvane Biologics,144,2025-11-14,2027-04-30,532,false

@@ -1,0 +1,68 @@
+{
+  "as_of": "2026-12-01",
+  "generator_version": "1.0.0",
+  "load_order": [
+    "01_trials_cap_disabled.csv",
+    "02_sites_pass1_selected.csv",
+    "03_investigators.csv",
+    "04_site_investigators.csv",
+    "05_sites_pass2_activation.csv",
+    "06_participants.csv",
+    "07_protocol_deviations.csv",
+    "08_trials_cap_restored.csv"
+  ],
+  "notes": [
+    "Counts_Toward_Enrollment__c is intentionally not loaded; it is derived by Apex (Phase 8).",
+    "Expected_* values describe what roll-ups and the Phase 9 risk batch should produce AFTER Apex exists.",
+    "Reference files are for verification only and must not be loaded."
+  ],
+  "planted_scenarios": {
+    "at_risk_sites": ["T02-0008"],
+    "boundary_site": "T01-0002",
+    "deviation_site": "T01-0005",
+    "global_status_counts": {
+      "Completed": 66,
+      "Enrolled": 120,
+      "Screen Failed": 66,
+      "Screening": 24,
+      "Withdrawn": 24
+    },
+    "near_cap_trial": "TP-2025-DIAB-02",
+    "zero_enrollment_site": "T02-0008"
+  },
+  "profile": "small",
+  "record_counts": {
+    "01_trials_cap_disabled.csv": 2,
+    "02_sites_pass1_selected.csv": 10,
+    "03_investigators.csv": 12,
+    "04_site_investigators.csv": 14,
+    "05_sites_pass2_activation.csv": 10,
+    "06_participants.csv": 300,
+    "07_protocol_deviations.csv": 20,
+    "08_trials_cap_restored.csv": 2
+  },
+  "seed": 42,
+  "sha256": {
+    "01_trials_cap_disabled.csv": "96f7b7f0c8a50ce3a3a1b19d06ba1eee309cd5eb5b97439a9d3b0f8e11067b78",
+    "02_sites_pass1_selected.csv": "8da12eb2fc49e1fed4ebebd7387a6ddf9625a12c9e99b2012fad6b6dd9fa59d2",
+    "03_investigators.csv": "078fbf2fda9c6b202c1e8b9e38ea4fbdbd378142ef06e9c4db529b35c9046723",
+    "04_site_investigators.csv": "7fb1b603cba377ed5698ae35d2f5c367c6cff5a564de6063c79833c20b7ef55c",
+    "05_sites_pass2_activation.csv": "83b2c3b726093a9b88037c07b98b7b6568bf3d977da435e34f9327ce28230a51",
+    "06_participants.csv": "b091912613b4ea76b7153527a666a1710b6ff37a05949e573418b517dc12a946",
+    "07_protocol_deviations.csv": "cd740acfce10cb4f6f0c1dce37cba48c86b1ce9d6cd6310f4a087cd7baaedc4f",
+    "08_trials_cap_restored.csv": "a8eecfe58679b1e4e269a3412b805b2cb5c090483aa1d555cbf66f457f8fe33f",
+    "reference/expected_site_counts.csv": "c6b60c5d9b92d3c951330b9f0d3647c7c2319e55ea9af53f8e1c006cea01c2a2"
+  },
+  "trial_cap_check": {
+    "TP-2025-DIAB-02": {
+      "expected_slot_consuming_participants": 83,
+      "ratio": 0.9765,
+      "target_enrollment": 85
+    },
+    "TP-2025-NEPH-01": {
+      "expected_slot_consuming_participants": 127,
+      "ratio": 0.8819,
+      "target_enrollment": 144
+    }
+  }
+}

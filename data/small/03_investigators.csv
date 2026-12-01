@@ -1,0 +1,13 @@
+Investigator_Code__c,Name,Specialty__c,Email__c,Active__c
+INV0001,Dr. Amara Farouk,Ophthalmology,amara.farouk.001@example.org,true
+INV0002,Dr. Nadia Tanaka,Geriatrics,nadia.tanaka.002@example.org,true
+INV0003,Dr. Mei Quintero,Endocrinology,mei.quintero.003@example.org,false
+INV0004,Dr. Yara Xiong,Psychiatry,yara.xiong.004@example.org,true
+INV0005,Dr. Leila Okafor,Rheumatology,leila.okafor.005@example.org,true
+INV0006,Dr. Keiko Kaplan,Nephrology,keiko.kaplan.006@example.org,true
+INV0007,Dr. Wen Farouk,Nephrology,wen.farouk.007@example.org,true
+INV0008,Dr. Daria Kaplan,Endocrinology,daria.kaplan.008@example.org,true
+INV0009,Dr. Uma Lindqvist,Nephrology,uma.lindqvist.009@example.org,true
+INV0010,Dr. Rohan Raman,Psychiatry,rohan.raman.010@example.org,true
+INV0011,Dr. Beatriz Lombardi,Gastroenterology,beatriz.lombardi.011@example.org,true
+INV0012,Dr. Olga Marchetti,Internal Medicine,olga.marchetti.012@example.org,true
