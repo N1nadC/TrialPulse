@@ -6,7 +6,7 @@ This document defines the record-level, object-level, field-level, and Apex secu
 
 The objective is to enforce three distinct user personas through Salesforce platform security and secure Apex execution.
 
-This is a portfolio application using synthetic data. Apex security implementation and automated security tests are scheduled for later project phases.
+This portfolio application uses synthetic data. Phase 8 implements Apex security. Phase 10 owns its persistent verification suite.
 
 ## 2. Security Personas
 
@@ -86,7 +86,7 @@ All three permission sets have Read access to:
 
 ### Apex Class Access
 
-Planned Apex class access:
+Implemented Apex class access
 
 | Apex Class                | Coordinator | Site Manager | Read Only |
 | ------------------------- | ----------- | ------------ | --------- |
@@ -143,7 +143,7 @@ The enrollment cap must account for all relevant participants, regardless of the
 
 Scope:
 
-- Lock query and aggregate-count operations only.
+- Site-to-Trial mapping, Trial lock and aggregate slot count only.
 - No general-purpose system-mode data access.
 
 #### EnrollmentRiskBatch
@@ -206,14 +206,13 @@ User creation and permission-set assignment must be handled separately from busi
 - Platform Event Read access configured.
 - Permission-set metadata retrieved and verified.
 
-### Planned for Later Phases
+### Implemented in Phase 8
 
-- Apex sharing enforcement and user-mode queries: Phase 8.
-- System-mode exception implementation: Phase 8.
-- Apex class access implementation: Phase 8.
-- Automated persona and security tests: Phase 10.
-
-The architecture is documented separately from implementation status. No unimplemented Apex security behavior is claimed as complete.
+- Explicit Apex sharing and access modes, scoped system-mode operations and controller class grants.
+- Participant-to-Site `writeRequiresMasterRead=true` implements Read Only master-detail sharing. Coordinator child writes can succeed with parent Read when Participant CRUD and FLS permit. Parent-controlled record access and reparenting remain in force.
+- The Topic 8.11 deployed extracts matched local metadata for five controller grants, 12 object permission entries and 90 field permission entries. The extracts cover the queried entries across all three personas. Isolated `System.runAs` checks exercised direct Apex calls and user-mode data permissions. Live Lightning endpoint authorization and event delivery remain Phase 9 checks.
+- User-mode SOQL verifies that cap message details are visible before the form returns them. Site Manager Error Log Read remains subject to Private sharing.
+- See the [test summary](test-summary.md) for passing cases and gaps. Persistent persona and security tests remain Phase 10 work.
 
 ## 2026-11-30 - Field-Level Security Reconciliation
 

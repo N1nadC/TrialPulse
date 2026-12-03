@@ -1,5 +1,13 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+  <classAccesses>
+    <apexClass>ParticipantFormController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
+  <classAccesses>
+    <apexClass>SiteDashboardController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
   <description
   >Grants clinical trial site managers the permissions defined in the TrialPulse security model.</description>
   <fieldPermissions>

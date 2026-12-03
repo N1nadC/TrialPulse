@@ -28,7 +28,7 @@ Platform security configuration completed.
 - Platform event read access configured.
 - Local OWD metadata synchronized and verified.
 
-Apex security enforcement and persona-based testing remain planned for Phases 8 and 10.
+Phase 8 implements Apex security. Persistent persona-based tests remain planned for Phase 10.
 
 ### Phase 6 - Repository and Tooling
 
@@ -73,6 +73,10 @@ Data generation, loading and integrity verification completed.
 
 These results establish data-loading and integrity evidence,
 not Apex enforcement or application performance benchmarks.
+
+### Phase 8 - Apex Architecture
+
+The API 67.0 baseline contains 15 core Apex classes, four DTOs and one Participant trigger. Topic 8.11 verification includes an actual 200-Site batch scope, isolated persona checks and a passing stale-record partial-failure test. Topic 8.12 is closed at 5/5 and the Phase 8 implementation and verification checklist is 60/60. The [closure audit](docs/phase-8-closure.md) records measured limits, remaining verification and Phase 9 contracts. Repository publication is pending approval.
 
 ## The problem
 
@@ -163,7 +167,7 @@ All six Phase 0 checklist items in the project blueprint are complete:
 
 - Salesforce Platform
 - Salesforce DX and Salesforce CLI
-- Apex and SOQL (planned)
+- Apex and SOQL
 - Lightning Web Components (planned)
 - Platform Events
 - Custom Metadata Types
@@ -210,7 +214,7 @@ TrialPulse metadata, assigns TP_Site_Manager, loads the small
 synthetic dataset and verifies the seeded business data.
 
 The complete setup has been tested from an isolated clean Git
-checkout containing the intended Phase 7 changes.
+checkout containing the intended Phase 7 changes. Clean-org setup with the full Phase 8 Apex baseline remains outstanding. See the [seed reconciliation](data/README.md#phase-8-seed-reconciliation).
 
 Create an empty scratch org without loading data:
 
@@ -247,4 +251,9 @@ Jest currently permits execution without tests.
 - [ERD](docs/erd.md)
 - [Field dictionary](docs/field-dictionary.md)
 - [Security design](docs/security-design.md)
+- [Apex architecture](docs/apex-architecture.md)
+- [Phase 8 closure audit](docs/phase-8-closure.md)
+- [Verification summary](docs/test-summary.md)
+- [Governor measurements](docs/limits.md)
+- [Phase 9 controller handover](docs/phase-9-handover.md)
 - [Development conventions](AGENTS.md)
