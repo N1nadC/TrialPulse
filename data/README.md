@@ -120,8 +120,7 @@ Small dataset repeatability:
 
 ## Current limitations
 
-- Before Apex implementation, loaders temporarily initialize
-  Counts_Toward_Enrollment__c from participant status.
+- The loaders still initialize `Counts_Toward_Enrollment__c` for the metadata-only seed path. On the full Apex baseline, the Participant trigger derives the saved value.
 - Enrolled, Withdrawn and Completed count toward enrollment.
 - Screening and Screen Failed do not count toward enrollment.
 - Risk reference values are expected outcomes, not observed
@@ -132,5 +131,12 @@ Small dataset repeatability:
 - The permanent Dev Hub must not receive synthetic data.
 - Automatic volume reload and failure recovery are not enabled.
 - Permanent demo deployment is deferred to Phase 13.
-- Apex enforcement, concurrency tests and application performance
-  benchmarking remain pending.
+- Concurrent enrollment and post-Apex application performance benchmarking remain pending.
+
+## Phase 8 seed reconciliation
+
+`setup.ps1` deploys all of `force-app` before calling the small loader. Standalone loaders can also target a metadata-only scratch org. They currently prepare the enrollment checkbox from status. The generator and reference manifest use the same status grouping for expected counts, and the small loader compares stored field values for repeatability. Keep those expectations even if the upload column is removed.
+
+Proposed script change for separate verification. Confirm the active `ParticipantTrigger` in the explicitly identified target before loading. With the full Apex baseline, omit the checkbox from Participant upsert CSVs in both loaders and keep an independent expected field in small-seed comparisons. Preserve the legacy initialization for a confirmed metadata-only target. An inconclusive deployment check should stop the load. Keep the existing ordering, temporary cap handling, restore step and identity checks.
+
+The current scripts and dataset were retained. Clean-org load and no-write replay with full Apex remain outstanding. Test in a separately approved scratch org and compare all 358 rows, 210 slot consumers, roll-ups and restored caps. Do not reload the existing seeded org for this check.

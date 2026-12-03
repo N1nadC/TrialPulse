@@ -15,6 +15,7 @@ All notable changes to TrialPulse will be documented here.
 - Security design and data model documentation.
 - Development conventions in AGENTS.md.
 - Development prerequisites and provisional quick-start instructions.
+- API 67.0 enrollment trigger and services, risk batch and scheduler, buffered logging and controller contracts.
 
 - Deterministic synthetic data generator and reference manifests.
 - Committed small dataset with 358 synthetic records.
@@ -32,6 +33,7 @@ All notable changes to TrialPulse will be documented here.
 
 - Salesforce CLI UTF-8 output decoding in seed verification.
 - Seed loading safeguards for target orgs and partial datasets.
+- Corrected Participant parent sharing and added persona controller grants.
 
 ### Verified
 
@@ -48,13 +50,14 @@ All notable changes to TrialPulse will be documented here.
 - All 500 volume site roll-ups verified.
 - Eight volume business-rule checks and eleven cap checks passed.
 - Volume storage measured at 109 MB.
-- Automated setup and repeatability from a clean checkout.
+- Automated Phase 7 setup and repeatability from a clean checkout.
+- Phase 8 isolated persona checks, a 200-Site batch and stale-record partial failure, documented in the [test summary](docs/test-summary.md).
 
 ### Pending
 
 - Comprehensive data model functional testing.
 - Effective persona-based security testing.
-- Apex and LWC implementation.
+- Phase 9 LWC implementation, endpoint authorization and subscriber verification.
 - Apex and Jest application tests.
 - Apex CI validation.
 - Risk evaluation and application performance benchmarking.
