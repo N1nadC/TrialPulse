@@ -62,3 +62,10 @@ All notable changes to TrialPulse will be documented here.
 - Apex CI validation.
 - Risk evaluation and application performance benchmarking.
 - Permanent demo environment, deferred to Phase 13.
+
+### Phase 8.5 native reporting
+
+- Prepared four report types, seven operational reports, two folders, an eight-widget dashboard, and the associated persona metadata.
+- Verified the retained synthetic aggregates, the fixed Site Manager dashboard runner, and persona folder shares.
+- Added and verified Lightning Experience access in the three reporting persona permission sets.
+- Registered the single nightly risk job at 02:00 IST. Subscription setup, first scheduled observations, and publication are tracked in the [closure ledger](docs/phase-8-5-closure.md).

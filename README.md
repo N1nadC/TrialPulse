@@ -257,3 +257,7 @@ Jest currently permits execution without tests.
 - [Governor measurements](docs/limits.md)
 - [Phase 9 controller handover](docs/phase-9-handover.md)
 - [Development conventions](AGENTS.md)
+
+## Native analytics
+
+Phase 8.5 adds seven Salesforce reports, an eight-widget dashboard with a fixed Site Manager runner, and a nightly enrollment-risk schedule for the synthetic portfolio dataset. The first 02:00 IST batch completed with zero errors on December 10, 2026. All 358 seeded records, seven report results and dashboard access controls were verified. Phase 8.5 is at 29/32. The 04:00 IST subscription lists two recipients, and scheduled refresh and email delivery evidence are pending. See the [reporting insights](docs/reporting-insights.md), [deployment procedure](docs/reporting-deployment.md), and [acceptance tracker](docs/phase-8-5-closure.md).

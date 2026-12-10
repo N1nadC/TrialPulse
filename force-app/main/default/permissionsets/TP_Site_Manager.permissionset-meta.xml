@@ -292,4 +292,16 @@
     <viewAllFields>false</viewAllFields>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
+  <userPermissions>
+    <enabled>true</enabled>
+    <name>LightningExperienceUser</name>
+  </userPermissions>
+  <userPermissions>
+    <enabled>true</enabled>
+    <name>RunReports</name>
+  </userPermissions>
+  <userPermissions>
+    <enabled>true</enabled>
+    <name>SubscribeToLightningDashboards</name>
+  </userPermissions>
 </PermissionSet>

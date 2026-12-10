@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <aggregates>
+        <calculatedFormula
+    >Site__c.Enrolled_Count__c:SUM / Site__c.Trial__c.Target_Enrollment__c:MAX</calculatedFormula>
+        <datatype>percent</datatype>
+        <description
+    >Percentage of trial enrollment capacity consumed.</description>
+        <developerName>FORMULA1</developerName>
+        <downGroupingContext
+    >Site__c$Trial__c.Protocol_Number__c</downGroupingContext>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>Cap Utilization</masterLabel>
+        <scale>2</scale>
+    </aggregates>
+    <aggregates>
+        <calculatedFormula
+    >Site__c.Trial__c.Target_Enrollment__c:MAX - Site__c.Enrolled_Count__c:SUM</calculatedFormula>
+        <datatype>number</datatype>
+        <description
+    >Number of enrollment slots remaining before the trial reaches its target.</description>
+        <developerName>FORMULA2</developerName>
+        <downGroupingContext
+    >Site__c$Trial__c.Protocol_Number__c</downGroupingContext>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>Remaining Capacity</masterLabel>
+        <scale>0</scale>
+    </aggregates>
+    <chart>
+        <backgroundColor1>#FFFFFF</backgroundColor1>
+        <backgroundColor2>#FFFFFF</backgroundColor2>
+        <backgroundFadeDir>Diagonal</backgroundFadeDir>
+        <chartSummaries>
+            <axisBinding>y</axisBinding>
+            <column>FORMULA1</column>
+        </chartSummaries>
+        <chartType>HorizontalBar</chartType>
+        <enableHoverLabels>false</enableHoverLabels>
+        <expandOthers>true</expandOthers>
+        <groupingColumn>Site__c$Trial__c.Protocol_Number__c</groupingColumn>
+        <location>CHART_BOTTOM</location>
+        <showAxisLabels>true</showAxisLabels>
+        <showPercentage>false</showPercentage>
+        <showTotal>false</showTotal>
+        <showValues>true</showValues>
+        <size>Medium</size>
+        <summaryAxisRange>Auto</summaryAxisRange>
+        <textColor>#000000</textColor>
+        <textSize>12</textSize>
+        <title>Trial Enrollment Capacity Utilization</title>
+        <titleColor>#000000</titleColor>
+        <titleSize>18</titleSize>
+    </chart>
+    <columns>
+        <field>Site__c$Name</field>
+    </columns>
+    <columns>
+        <field>Site__c$Trial__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Site__c$Trial__c.Target_Enrollment__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Site__c$Trial__c.Enforce_Enrollment_Cap__c</field>
+    </columns>
+    <columns>
+        <field>Site__c$Site_Code__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Site__c$Enrolled_Count__c</field>
+    </columns>
+    <description
+  >Monitors trial-wide enrollment capacity, consumed enrollment slots, remaining capacity and utilization percentage across all associated sites.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Site__c$Trial__c.Protocol_Number__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>TrialPulse - Trial Enrollment Capacity</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>TrialPulse_Sites__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Site__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>
