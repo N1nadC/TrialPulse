@@ -109,3 +109,15 @@ Subscribe to `/event/Site_Risk_Alert__e`. The High Volume event uses Publish Aft
 - `tpRiskAlertListener` uses `lightning/empApi` with replay ID -1, handles errors, shows a warning toast with enrolled and expected counts, sends refresh and unsubscribes on disconnect.
 - `TrialPulse_Events__c` carries `eventType` and `siteId`. Dashboard publishes `siteSelected`, form consumes it, and dashboard consumes `refresh` from form and listener.
 - Create the TrialPulse Console two-region Lightning app page and TrialPulse app with the object tabs, set app/page exposure and access, and verify each persona end to end. Use SLDS, responsive layout, labelled controls, keyboard operation and 200% zoom. Clean up timers and subscriptions. Keep the blueprint JT-01–JT-14 acceptance cases for the Phase 10 verification register.
+
+## Native reporting handover
+
+### Completed Phase 8.5 development
+
+The four report types, seven operational reports, eight-component management dashboard, and reporting permission-set changes are implemented. The final combined package passed Salesforce check-only validation, and all 29 publication files passed Git diff checks. The December 10 nightly batch completed successfully, updating all ten Activated Sites. Current reports show eight On Track and two At Risk, with 210 actual enrollments. The live API reverified the fixed Site Manager runner, disabled viewer selection, and both folder share lists. The owner confirmed that Lightning Experience opened under the TrialPulse Site Manager identity, all eight components rendered, and Subscribe was available in a fresh session. The temporary administrator login-as policy was restored to Off and Salesforce confirmed the save.
+
+### Deferred Phase 8.5 verification and publication
+
+The [closure ledger](phase-8-5-closure.md) records 29 of 32 tasks verified. The active daily 04:00 Asia/Kolkata dashboard subscription is administrator-owned and emails the administrator and Site Manager. Verify a persisted unconditional Site Manager subscription with Site Manager as the sole recipient, reconcile the administrator subscription to prevent duplicate sends, and capture the scheduled fire, component refresh timestamps, Salesforce email-delivery evidence, and receipt at a controlled mailbox. The current Site Manager address uses a reserved example domain.
+
+Complete the outstanding fresh-session persona checks in the closure ledger, including Coordinator and Read Only report access and applicable denials. Git publication still requires inventory approval, a PR, green CI, and merge approval. See the [reporting reconciliation](reporting-insights.md).

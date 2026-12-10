@@ -244,3 +244,9 @@ permissions in the three persona permission sets.
 - Components deployed: 3/3
 - Live-to-local FLS comparison: 108/108 matched.
 - Effective persona access testing remains pending for Phase 10.
+
+## Phase 8.5 native analytics
+
+Each persona receives Lightning Experience and Run Reports through its matching permission set. The Site Manager uses Minimum Access - Salesforce and receives Subscribe to Dashboards through its permission set. Coordinator and Read Only use TP Minimum Access Platform, which also grants Lightning Experience. Verify the Lightning session and folder access using the persona checklist in the [closure tracker](phase-8-5-closure.md#lightning-experience-access-and-persona-checklist).
+
+TrialPulse Operational Reports grants direct Viewer to all three personas and Manage to the administrator. The management dashboard uses the fixed Site Manager runner with viewer selection disabled. Salesforce APIs confirmed Site Manager Viewer and administrator Manage on the management folder. The owner confirmed denial as Coordinator and Read Only and the Site Manager's inability to edit shared assets. Reestablish and verify the same controls in each destination. See the [deployment procedure](reporting-deployment.md) and [closure tracker](phase-8-5-closure.md).

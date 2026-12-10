@@ -199,3 +199,10 @@ evaluation, concurrency safety or performance targets.
 | DEC-24 — Controller access             | Dashboard is granted to all three personas. Participant form is granted to Coordinator and Site Manager.                                                                                                                                                                                                                         |
 | DEC-25 — Parent sharing                | Set Participant-to-Site `writeRequiresMasterRead=true` so users with parent Read can write children where Participant CRUD and FLS permit. Preserve parent-controlled OWD and reparenting.                                                                                                                                       |
 | DEC-26 — Schedule                      | Schedule 02:00 daily in the scheduling user's time zone with `0 0 2 * * ?`. Topic 8.9 recorded Asia/Kolkata and 20:30 UTC on the prior date. Phase 13 owns operational scheduling.                                                                                                                                               |
+
+## Phase 8.5 native reporting decisions
+
+- DEC-27. Use Site rows and a grouped MAX of Trial target for capacity. Accept RP-03, which excludes Trials without Sites.
+- DEC-28. Restrict management dashboard access to the administrator and designated Site Manager after verifying the fixed Site Manager runner. Apply direct user shares in each destination.
+- DEC-29. Use the existing scheduler for the approved 02:00 Asia/Kolkata job. The owner configures the separate 04:00 dashboard subscription. Observe batch completion, refresh, and mailbox receipt separately.
+- DEC-30. Publish the seven dashboard-linked reports. Retain the two unused variants in the org outside the manifest.
